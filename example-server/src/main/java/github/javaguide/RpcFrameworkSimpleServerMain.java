@@ -1,7 +1,7 @@
 package github.javaguide;
 
 import github.javaguide.registry.DefaultServiceRegistry;
-import github.javaguide.remoting.socket.RpcServer;
+import github.javaguide.transport.socket.SocketRpcServer;
 
 /**
  * @author shuang.kou
@@ -13,7 +13,7 @@ public class RpcFrameworkSimpleServerMain {
         DefaultServiceRegistry defaultServiceRegistry = new DefaultServiceRegistry();
         // 手动注册
         defaultServiceRegistry.register(helloService);
-        RpcServer rpcServer = new RpcServer(defaultServiceRegistry);
-        rpcServer.start(9999);
+        SocketRpcServer socketRpcServer = new SocketRpcServer();
+        socketRpcServer.start(9999);
     }
 }
