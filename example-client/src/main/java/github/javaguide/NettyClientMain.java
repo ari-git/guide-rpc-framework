@@ -1,5 +1,6 @@
 package github.javaguide;
 
+import github.javaguide.entity.RpcServiceProperties;
 import github.javaguide.proxy.RpcClientProxy;
 import github.javaguide.remoting.transport.ClientTransport;
 import github.javaguide.remoting.transport.netty.client.NettyClientTransport;
@@ -11,7 +12,9 @@ import github.javaguide.remoting.transport.netty.client.NettyClientTransport;
 public class NettyClientMain {
     public static void main(String[] args) throws InterruptedException {
         ClientTransport rpcClient = new NettyClientTransport();
-        RpcClientProxy rpcClientProxy = new RpcClientProxy(rpcClient);
+        RpcServiceProperties rpcServiceProperties = RpcServiceProperties.builder()
+                .group("test1").version("version1").build();
+        RpcClientProxy rpcClientProxy = new RpcClientProxy(rpcClient, rpcServiceProperties);
         HelloService helloService = rpcClientProxy.getProxy(HelloService.class);
         String hello = helloService.hello(new Hello("111", "222"));
         //如需使用 assert 断言，需要在 VM options 添加参数：-ea
